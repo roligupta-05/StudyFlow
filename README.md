@@ -4,13 +4,13 @@
 
 ## Overview
 
-StudyFlow is a proposed web-based application designed to help college students organize academic tasks, manage deadlines, assign priorities, and track their progress.
+StudyFlow is a web-based application designed to help college students organize academic tasks, manage deadlines, assign priorities, and track their progress.
 
 ## Problem Statement
 
 Students often manage assignments, practical submissions, examinations, and project deadlines across different platforms. StudyFlow aims to bring these responsibilities into one organized application.
 
-## Planned Features
+## Features
 
 * User registration and login
 * Create, view, update, and delete academic tasks
@@ -20,10 +20,10 @@ Students often manage assignments, practical submissions, examinations, and proj
 * Filtering by subject, status, and priority
 * Persistent storage using MySQL
 
-## Planned Technology Stack
+## Technology Stack
 
-* **Frontend:** HTML, CSS, JavaScript
-* **Backend:** Java and Spring Boot
+* **Frontend:** HTML, Tailwind CSS, JavaScript
+* **Backend:** Java 17 and Spring Boot
 * **Database:** MySQL
 * **Version Control:** Git and GitHub
 
@@ -31,9 +31,9 @@ Students often manage assignments, practical submissions, examinations, and proj
 
 The project will follow Software Engineering practices, including requirements analysis, system modelling, implementation, testing, and maintenance.
 
-## Current Status
+## Run the application
 
-Project proposal and initial SRS documentation are in progress. Application development has not yet been completed.
+The Spring Boot project is in [`05_Source_Code/studyflow`](./05_Source_Code/studyflow/README.md). It serves the frontend and REST API from the same origin. See that project's README for prerequisites, database environment variables, and startup instructions.
 
 ## Project Scope
 
