@@ -1,28 +1,101 @@
-# StudyFlow
+# StudyFlow – Backend Application
 
-Spring Boot application for academic task and deadline management. The existing frontend is served by Spring Boot from `src/main/resources/static/index.html`.
+This directory contains the Spring Boot backend for StudyFlow, an academic task and deadline management system.
+
+## Technology Stack
+
+- Java 25
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- MySQL 8
+- Maven
+
+## Backend Features
+
+- User registration and authentication
+- Secure password hashing using BCrypt
+- Session-based authentication
+- CSRF protection
+- REST API for task management
+- User-specific task operations
+- Persistent storage using MySQL
 
 ## Requirements
 
+Before running the application, install:
+
 - Java 25
-- Maven 3.9+
-- MySQL 8+
+- Maven 3.9 or later
+- MySQL 8 or later
 
-## Configure and run
+## Database Configuration
 
-Create a MySQL database or allow the configured MySQL URL to create it. Set credentials through environment variables rather than committing them:
+Configure your database credentials through environment variables.
+
+**Windows PowerShell:**
 
 ```powershell
 $env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "your-local-password"
+$secure = Read-Host "Enter MySQL password" -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
+Remove-Variable secure
 ```
 
-Then start the app from this directory:
+The application uses the following default database URL:
+
+```text
+jdbc:mysql://localhost:3306/studyflow
+```
+
+The configured JDBC URL can create the database automatically if it does not already exist. Ensure your MySQL server is running.
+
+Never commit database passwords or other secrets to GitHub.
+
+## Run the Application
+
+Open PowerShell in this directory and execute:
 
 ```powershell
 mvn spring-boot:run
 ```
 
-Open `http://localhost:8080`. The demo login is `rohan.cs24@studyflow.edu` with password `demo123`; demo data is created the first time that login is used.
+Once the application starts successfully, open:
 
-The REST API uses same-origin HTTP sessions, CSRF protection, and BCrypt password hashes. Task operations are scoped to the signed-in user.
+http://localhost:8080
+
+## Frontend Integration
+
+The frontend is served directly by Spring Boot from:
+
+```text
+src/main/resources/static/index.html
+```
+
+This allows the frontend and backend REST API to operate from the same origin.
+
+## Project Structure
+
+```text
+studyflow/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/academic/studyflow/
+│       │       ├── config/
+│       │       ├── controller/
+│       │       ├── dto/
+│       │       ├── entity/
+│       │       ├── exception/
+│       │       ├── repository/
+│       │       └── service/
+│       └── resources/
+│           ├── application.properties
+│           └── static/
+│               └── index.html
+├── pom.xml
+└── README.md
+```
+
+*Note: The package folders above describe the logical backend components; refer to the actual source tree for their precise locations.*

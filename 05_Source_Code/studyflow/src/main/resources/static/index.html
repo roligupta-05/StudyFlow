@@ -735,7 +735,13 @@
                 }
                 throw new Error(message);
             }
-            return response.status === 204 ? null : response.json();
+            if (response.status === 204) return null;
+
+const responseText = await response.text();
+
+if (!responseText) return null;
+
+return JSON.parse(responseText);
         }
 
         // Helper: Format YYYY-MM-DD relative to today
