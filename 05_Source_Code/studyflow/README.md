@@ -4,7 +4,7 @@ Spring Boot application for academic task and deadline management. The existing 
 
 ## Requirements
 
-- Java 17 or newer
+- Java 25
 - Maven 3.9+
 - MySQL 8+
 
